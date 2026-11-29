@@ -1,7 +1,7 @@
 # ADR 0006 — Proveedor de LLM: Groq (reemplaza al ADR 0003)
 
 - **Estado:** Aceptada
-- **Fecha:** 2026-11-25
+- **Fecha:** 2026-11-25 (actualizada el 2026-11-26: cambio de modelo, ver «Actualización»)
 - **Participantes:** decidido por el equipo Desparcha2.
 - **Historias relacionadas (Jira):** SCRUM-30 (RF8), SCRUM-31 (RF9), SCRUM-98
 
@@ -22,3 +22,9 @@ Se usa **Groq** con el modelo `llama-3.3-70b-versatile` para el chat (RF8) y las
 - El modelo de costos (`docs/costos/`) y el XLSM siguen calculados con Gemini; hay que recalcular el cupo de IA de Festa Pro con los precios de Groq, sin contar capas gratuitas.
 - La política de privacidad nombra a Groq como proveedor del modelo de lenguaje.
 - Los diagramas (C4 y Lucid) deben mostrar Groq como sistema externo.
+
+## Actualización (2026-11-26): modelo `openai/gpt-oss-120b`
+Groq retiró `llama-3.3-70b-versatile`: con ese modelo el proveedor respondía 404 y ai-service devolvía 503. Desde festa-ai-service#4 y festa-infra#30, el chat y las descripciones usan **`openai/gpt-oss-120b`**, también servido por Groq. El proveedor (`LLM_PROVIDER=groq`), la llave y el resto de la decisión no cambian.
+
+gpt-oss razona antes de responder, al revés de lo que pedía la decisión original. Para que el JSON del chat no salga cortado, el cliente pide razonamiento bajo (`reasoning_effort="low"`), no devuelve el razonamiento (`include_reasoning=False`) y suma un margen fijo de tokens al tope (`REASONING_HEADROOM`). Esos tokens de razonamiento también se facturan, así que el recálculo de costos debe incluirlos.
+
