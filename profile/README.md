@@ -4,6 +4,12 @@
 
 Festa es una aplicación móvil que centraliza el descubrimiento de eventos y planes en Bogotá en un mapa interactivo, resolviendo el problema de que los planes se pierden entre publicaciones de redes sociales sin trazabilidad temporal clara, y de que los comercios pequeños no pueden competir por visibilidad sin pagar pauta. Su diferenciador central es un motor de Inteligencia Artificial Generativa que recomienda eventos personalizados y ayuda a los comercios a redactar automáticamente descripciones atractivas.
 
+## 🎬 Demo: un recorrido por Festa
+
+Recorrido de la app desplegada, rol por rol: el organizador registra su comercio y publica eventos, el administrador verifica comercios y atiende reportes, y el cliente descubre planes en el mapa, conversa con Festi (el asistente con IA) y confirma su asistencia con una entrada QR de un solo uso.
+
+https://github.com/user-attachments/assets/61b7d546-3b7d-496c-954d-9cb30be6a59a
+
 ## 📚 Documentación
 
 **Sitio del proyecto:** https://desparcha2-swnt.github.io/.github/
