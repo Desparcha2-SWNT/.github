@@ -747,7 +747,7 @@
 <p><img alt="Clases y modelo de datos de ai" src="assets/diagramas/clases_ai.png" /></p>
 <h4>Decisiones</h4>
 <ul>
-<li><strong>Modelo de lenguaje:</strong> Groq (<code>llama-3.3-70b-versatile</code>), como API externa compatible con OpenAI. Reemplazó a Gemini el 25 de noviembre por costo y cuota (ADR 0006); antes se habían descartado Azure OpenAI y Amazon Bedrock porque ataban el modelo a una sola nube (ADR 0003). La clave va en el gestor de secretos y la política de privacidad nombra a Groq como proveedor.</li>
+<li><strong>Modelo de lenguaje:</strong> Groq (<code>openai/gpt-oss-120b</code>), como API externa compatible con OpenAI. Reemplazó a Gemini el 25 de noviembre por costo y cuota (ADR 0006); al día siguiente se pasó de <code>llama-3.3-70b-versatile</code>, que Groq retiró, a gpt-oss; antes se habían descartado Azure OpenAI y Amazon Bedrock porque ataban el modelo a una sola nube (ADR 0003). La clave va en el gestor de secretos y la política de privacidad nombra a Groq como proveedor.</li>
 <li><strong>Costo controlado:</strong> límite por usuario y minuto (10 mensajes de chat y 5 descripciones) y cada descripción se genera una vez y se guarda.</li>
 <li><strong>La IA sugiere:</strong> solo recomienda eventos reales del catálogo y avisa que es una sugerencia automatizada.</li>
 <li><strong>Datos:</strong> MongoDB en un contenedor en Fargate, porque el laboratorio no permite DocumentDB; Redis para el límite de uso.</li>
